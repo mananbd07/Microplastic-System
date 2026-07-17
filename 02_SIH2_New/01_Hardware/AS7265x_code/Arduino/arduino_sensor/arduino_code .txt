@@ -1,0 +1,53 @@
+#include "SparkFun_AS7265X.h"
+AS7265X sensor;
+void setup() {
+  Serial.begin(115200);
+  
+  if (sensor.begin() == false) {
+    Serial.println("Error: Sensor not connected. Freezing.");
+    while (1);
+  }
+  // Set integration time to roughly ~150ms like original code (54 cycles * 2.8ms)
+  sensor.setIntegrationCycles(54);
+  // Turn ON white LEDs (the bulbs on the sensor)
+  sensor.enableBulb(AS7265x_LED_WHITE);
+  sensor.enableBulb(AS7265x_LED_IR);
+  sensor.enableBulb(AS7265x_LED_UV);
+  // Set gain to maximum (64x)
+  sensor.setGain(AS7265X_GAIN_64X); 
+  // Set continuous mode
+  sensor.setMeasurementMode(AS7265X_MEASUREMENT_MODE_6CHAN_CONTINUOUS);
+}
+void loop() {
+  // If PC sends 'R', reply with one sample of 18 channels
+  if (Serial.available() > 0) {
+    char cmd = Serial.read();
+    if (cmd == 'R') {
+      
+      // Wait for data to be ready
+      while (!sensor.dataAvailable()) {
+        delay(1);
+      }
+      
+      // Read all raw uncalibrated channels and print them comma-separated
+      Serial.print(sensor.getA()); Serial.print(",");
+      Serial.print(sensor.getB()); Serial.print(",");
+      Serial.print(sensor.getC()); Serial.print(",");
+      Serial.print(sensor.getD()); Serial.print(",");
+      Serial.print(sensor.getE()); Serial.print(",");
+      Serial.print(sensor.getF()); Serial.print(",");
+      Serial.print(sensor.getG()); Serial.print(",");
+      Serial.print(sensor.getH()); Serial.print(",");
+      Serial.print(sensor.getI()); Serial.print(",");
+      Serial.print(sensor.getJ()); Serial.print(",");
+      Serial.print(sensor.getK()); Serial.print(",");
+      Serial.print(sensor.getL()); Serial.print(",");
+      Serial.print(sensor.getR()); Serial.print(",");
+      Serial.print(sensor.getS()); Serial.print(",");
+      Serial.print(sensor.getT()); Serial.print(",");
+      Serial.print(sensor.getU()); Serial.print(",");
+      Serial.print(sensor.getV()); Serial.print(",");
+      Serial.println(sensor.getW());
+    }
+  }
+}

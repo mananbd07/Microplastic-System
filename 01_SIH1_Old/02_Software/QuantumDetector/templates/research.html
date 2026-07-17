@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research & Architecture | Project AQID</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    /* --- 1. General & Typography --- */
+body { 
+    background-color: #ffffff;
+    font-family: 'Lato', sans-serif;
+    color: #5a6470; /* Softer dark gray for body text */
+    line-height: 1.8; 
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand, .nav-link, .btn {
+    font-family: 'Poppins', sans-serif; /* Punchier font for headings */
+}
+
+.heading-primary {
+    color: #212529;
+}
+
+/* --- 2. Navbar --- */
+.navbar-brand {
+    font-size: 1.5rem;
+    color: #0d6efd !important;
+}
+
+.navbar .nav-link {
+    font-weight: 600;
+    color: #555 !important;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover, .navbar .nav-link.active {
+    color: #0d6efd !important;
+}
+
+.navbar .btn-primary {
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+}
+.navbar .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.3);
+}
+
+/* --- 3. Main Content & Sections --- */
+.content-container {
+    max-width: 960px;
+}
+
+.section-header {
+    font-weight: 700;
+    color: #343a40;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #e9ecef;
+    display: flex;
+    align-items: center;
+}
+
+.subsection-header {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+.figure-caption {
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* --- 4. Custom Components --- */
+
+/* Accordion for AI section */
+.accordion-button {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+.accordion-button:not(.collapsed) {
+    color: #ffffff;
+    background-color: #0d6efd;
+}
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Component List for Hardware Section */
+.component-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+.component-list li {
+    padding: 0.6rem 0;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #f1f1f1;
+}
+.component-list li:last-child {
+    border-bottom: none;
+}
+.component-list i {
+    color: #0d6efd;
+    font-size: 1.2rem;
+    width: 35px; /* Ensures text alignment */
+    text-align: center;
+    margin-right: 1rem;
+}
+header {
+    /* width: 100vw; */
+    height: fit-content;
+    box-shadow: 0px 0px 0px #ffffff;
+}
+</style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="{{ url_for('static', filename='img/logo.jpg') }}" alt="Logo" style="height: 40px;">
+                <span class="fw-bold ms-2">Project AQID</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{{ url_for('research_page') }}">Research</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Working</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Feedback</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="{{ url_for('detector_page') }}" class="btn btn-primary rounded-pill px-4">
+                           <i class="fas fa-search me-2"></i>Live Detection
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container content-container my-5">
+        <header class="text-center pb-5 pt-4">
+            <h1 class="display-4 fw-bold heading-primary">Project Architecture</h1>
+            <p class="lead text-muted mt-3">
+                A Deep Dive into the Hybrid Quantum-Classical Microplastic Detection System
+            </p>
+        </header>
+
+        <section class="mb-5">
+            <h2 class="section-header"><i class="fas fa-file-alt me-3 text-primary"></i>Abstract</h2>
+            <p class="text-secondary">
+                This document details the design and implementation of Project AQID, an Advanced Quantum-based Imaging & Detection system for microplastics. Addressing the critical need for accessible environmental monitoring, our solution integrates a low-cost optical sensor with a novel Hybrid Quantum-Classical Neural Network (H-QNN). The system leverages quantum machine learning for robust classification of microplastic particles, differentiating them from organic matter and other inert debris.
+            </p>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="section-header"><i class="fas fa-lightbulb me-3 text-primary"></i>1. Introduction</h2>
+            <p>Microplastic pollution poses a significant global environmental challenge. Effective monitoring requires rapid, accurate, and cost-efficient detection methods. Traditional lab techniques lack the scalability for widespread field deployment. Project AQID aims to bridge this gap by combining readily available hardware with advanced AI, specifically exploring quantum machine learning to enhance classification accuracy.</p>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="section-header"><i class="fas fa-sitemap me-3 text-primary"></i>2. System Overview</h2>
+            <p>The Project AQID system is composed of two primary subsystems: the <strong>Hardware Sensor Rig</strong> for data acquisition and the <strong>Hybrid Quantum-Classical AI</strong> for intelligent analysis. The entire process flows from physical sample collection to quantum-enhanced classification, with results presented via a user-friendly web interface.</p>
+            
+            <figure class="text-center my-4">
+                <img src="https://placehold.co/800x350/EBF4FF/0D6EFD?text=System+Architecture+Diagram" class="img-fluid rounded shadow-sm" alt="System Architecture Diagram">
+                <figcaption class="figure-caption mt-2">Figure 1: High-level System Architecture of Project AQID.</figcaption>
+            </figure>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="section-header"><i class="fas fa-cogs me-3 text-primary"></i>3. Hardware Sensor Rig: The "Eye"</h2>
+            <p>The hardware component is designed for low-cost construction and effective optical data capture using cross-polarization microscopy to make birefringent plastic particles 'glow' against a dark background.</p>
+            
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h3 class="subsection-header">3.1. Key Components</h3>
+                    <ul class="component-list">
+                        <li><i class="fas fa-camera-retro"></i><strong>USB Digital Microscope:</strong> High-magnification imaging.</li>
+                        <li><i class="fas fa-filter"></i><strong>Cross-Polarization Filters:</strong> Essential for highlighting plastics.</li>
+                        <li><i class="fas fa-flask"></i><strong>Flow Cell/Sample Chamber:</strong> Holds the water sample for analysis.</li>
+                        <li><i class="fas fa-robot"></i><strong>Arduino-Controlled Pump:</strong> Automates the sampling cycle.</li>
+                        <li><i class="fas fa-ruler"></i><strong>Calibration Slide:</strong> Enables accurate particle size measurement.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-5">
+                     <figure class="text-center my-4">
+                        <img src="https://placehold.co/600x450/EBF4FF/0D6EFD?text=Hardware+Setup" class="img-fluid rounded shadow-sm" alt="Hardware Setup Diagram">
+                        <figcaption class="figure-caption mt-2">Figure 2: Custom low-cost hardware sensor rig.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="section-header"><i class="fas fa-brain me-3 text-primary"></i>4. Hybrid Quantum-Classical AI: The "Brain"</h2>
+            <p>Our H-QNN architecture combines the strengths of classical image processing with the unique computational advantages of quantum mechanics.</p>
+
+            <div class="accordion" id="aiAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>4.1. The Classical "Eye" (Feature Extractor)</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#aiAccordion">
+                        <div class="accordion-body">
+                            The classical component (TensorFlow/Keras) acts as the "eye." It receives particle images, extracts high-level features like shape and texture, and compresses them into a small vector for the quantum circuit.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>4.2. The Quantum "Brain" (Variational Quantum Classifier)</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#aiAccordion">
+                        <div class="accordion-body">
+                             The core classification is done by a 4-qubit VQC (PennyLane). Classical features are encoded onto qubits, processed through entangling layers, and measured to produce a final classification probability. This quantum approach is ideal for learning the complex, non-linear relationships in the data.
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <figure class="text-center my-4">
+                <img src="https://placehold.co/800x300/EBF4FF/0D6EFD?text=Quantum+Circuit+Diagram" class="img-fluid rounded shadow-sm" alt="Quantum Circuit Diagram">
+                <figcaption class="figure-caption mt-2">Figure 3: The 4-Qubit Variational Quantum Classifier (VQC) circuit.</figcaption>
+            </figure>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="section-header"><i class="fas fa-check-circle me-3 text-primary"></i>5. Conclusion</h2>
+            <p>Project AQID presents a robust, low-cost, and portable solution for microplastic detection. By democratizing access to advanced environmental monitoring, this project contributes significantly to addressing the global microplastic crisis and showcases a practical application of quantum machine learning in a real-world scenario.</p>
+        </section>
+
+    </main>
+
+    <footer class="bg-light text-center text-muted py-4 border-top">
+        <div class="container">
+            Project AQID &copy; 2024 - Developed for SIH
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

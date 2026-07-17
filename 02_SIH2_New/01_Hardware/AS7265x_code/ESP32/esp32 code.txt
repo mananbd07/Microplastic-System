@@ -1,0 +1,123 @@
+#include <Wire.h>
+#include "SparkFun_AS7265X.h"
+
+AS7265X sensor;
+
+// -------------------- CONFIG --------------------
+#define SDA_PIN 21
+#define SCL_PIN 22
+#define AS7265X_INT_PIN 27
+
+#define SENSOR_GAIN AS7265X_GAIN_64X
+#define INTEGRATION_CYCLES 54
+
+// ------------------------------------------------
+
+void sendSpectrum()
+{
+    Serial.print(sensor.getA()); Serial.print(",");
+    Serial.print(sensor.getB()); Serial.print(",");
+    Serial.print(sensor.getC()); Serial.print(",");
+    Serial.print(sensor.getD()); Serial.print(",");
+    Serial.print(sensor.getE()); Serial.print(",");
+    Serial.print(sensor.getF()); Serial.print(",");
+    Serial.print(sensor.getG()); Serial.print(",");
+    Serial.print(sensor.getH()); Serial.print(",");
+    Serial.print(sensor.getI()); Serial.print(",");
+    Serial.print(sensor.getJ()); Serial.print(",");
+    Serial.print(sensor.getK()); Serial.print(",");
+    Serial.print(sensor.getL()); Serial.print(",");
+    Serial.print(sensor.getR()); Serial.print(",");
+    Serial.print(sensor.getS()); Serial.print(",");
+    Serial.print(sensor.getT()); Serial.print(",");
+    Serial.print(sensor.getU()); Serial.print(",");
+    Serial.print(sensor.getV()); Serial.print(",");
+    Serial.println(sensor.getW());
+}
+
+void sendInfo()
+{
+    Serial.println(
+        "{\"sensor\":\"AS7265X\","
+        "\"controller\":\"ESP32\","
+        "\"gain\":\"64X\","
+        "\"integration\":54}"
+    );
+}
+
+void setup()
+{
+    Serial.begin(115200);
+
+    Wire.begin(SDA_PIN, SCL_PIN);
+
+    pinMode(AS7265X_INT_PIN, INPUT_PULLUP);
+
+    if (!sensor.begin())
+    {
+        Serial.println("ERROR: AS7265X_NOT_FOUND");
+
+        while (1)
+        {
+            delay(1000);
+        }
+    }
+
+    sensor.setGain(SENSOR_GAIN);
+
+    sensor.setIntegrationCycles(INTEGRATION_CYCLES);
+
+    sensor.enableBulb(AS7265x_LED_WHITE);
+    sensor.enableBulb(AS7265x_LED_IR);
+    sensor.enableBulb(AS7265x_LED_UV);
+
+    sensor.setMeasurementMode(
+        AS7265X_MEASUREMENT_MODE_6CHAN_CONTINUOUS
+    );
+
+    delay(1000);
+
+    Serial.println("ESP32_AS7265X_NODE_READY");
+}
+
+void loop()
+{
+    if (!Serial.available())
+        return;
+
+    String command = Serial.readStringUntil('\n');
+    command.trim();
+
+    // ---------------- ID ----------------
+
+    if (command == "ID")
+    {
+        Serial.println("ESP32_AS7265X_NODE");
+        return;
+    }
+
+    // ---------------- INFO ----------------
+
+    if (command == "INFO")
+    {
+        sendInfo();
+        return;
+    }
+
+    // ---------------- READ ----------------
+
+    if (command == "R")
+    {
+        while (!sensor.dataAvailable())
+        {
+            delay(1);
+        }
+
+        sendSpectrum();
+        return;
+    }
+
+    // ---------------- UNKNOWN COMMAND ----------------
+
+    Serial.println("ERROR: UNKNOWN_COMMAND");
+}

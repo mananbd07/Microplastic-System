@@ -1,0 +1,2 @@
+I2C_BUS = 1
+AS7265X_ADDR = 0x49

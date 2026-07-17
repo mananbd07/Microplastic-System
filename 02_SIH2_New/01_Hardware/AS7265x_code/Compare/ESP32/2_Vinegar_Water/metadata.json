@@ -1,0 +1,14 @@
+{
+    "object_name": "2_Vinegar_Water",
+    "category": "",
+    "description": "",
+    "created": "2026-06-14T02:25:39.398354",
+    "positions": 6,
+    "samples_per_position": 10,
+    "device_info": {
+        "sensor": "AS7265X",
+        "controller": "ESP32",
+        "gain": "64X",
+        "integration": 54
+    }
+}

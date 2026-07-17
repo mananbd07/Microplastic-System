@@ -1,0 +1,275 @@
+/* google imaports */
+@import url('https://fonts.googleapis.com/css2?family=Poppins&family=Tilt+Neon&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Courgette&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    /* background-color: #f8f9fa; */
+    background-color: white!important;
+    --primary: #0d6efd;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+    
+}
+body::-webkit-scrollbar{
+    display: none;
+}
+.center{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.colur-blue{
+    color: #0d6efd;
+}
+header {
+    /* width: 100vw; */
+    height: fit-content;
+    box-shadow: 0px -3px 7px #888888
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 17px;
+}
+
+/* logo */
+.logo {
+    width: 25%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 0px;
+
+
+}
+
+.logo img {
+    height: 76px;
+}
+
+/* nav-menu */
+.nav-menu {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.nav-menu a {
+    text-decoration: none;
+    margin-left: 43px;
+    color: black;
+    position: relative;
+
+}
+
+.nav-menu a:before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    width: 0%;
+    height: 2px;
+    background-color: black;
+    left: 0;
+    transition: all ease 0.4s;
+
+}
+
+.nav-menu a:hover:before {
+    width: 100%;
+}
+
+/* Addmission */
+.nav-addmission {
+    width: 25%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-addmission button {
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+
+}
+
+@media only screen and (max-width: 950px) {
+    .nav-menu a {
+        margin-left: 24px;
+    }
+
+    nav {
+        font-size: 13px;
+
+    }
+
+    .nav-addmission button {
+        font-size: 15px;
+
+    }
+
+
+}
+
+@media only screen and (max-width: 645px) {
+    .nav-menu a {
+        margin-left: 12px;
+    }
+
+    nav {
+        font-size: 10px;
+
+    }
+
+    .nav-addmission button {
+        font-size: 11px;
+
+    }
+
+    .logo img {
+        height: 70px;
+    }
+
+
+}
+
+@media only screen and (max-width: 460px) {
+    .nav-menu a {
+        margin-left: 12px;
+    }
+
+    nav {
+        font-size: 10px;
+    }
+
+    .nav-addmission button {
+        font-size: 9px;
+    }
+
+    .logo img {
+        height: 60px;
+    }
+
+    .logo {
+        width: 20%;
+    }
+
+    .nav-menu {
+        width: 55%;
+    }
+}
+@media only screen and (max-width: 430px) {
+    .nav-menu a {
+        margin-left: 9px;
+    }
+
+    nav {
+        font-size: 9px;
+    }
+
+    .nav-addmission button {
+        font-size: 7px;
+    }
+
+    .logo img {
+        height: 50px;
+    }
+
+    .logo {
+        width: 20%;
+    }
+
+    .nav-menu {
+        width: 55%;
+    }
+}
+.btn-primary{
+    border-radius: 10px;
+    color: #fff;
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    padding: 10px;
+}
+.home-section-1{
+    height: 68vh;
+    width: 100vw;
+    padding-top: 35px;
+    padding-left: 50px;
+
+}
+.home-item{
+    padding: 10px;
+    padding-bottom: 20px;
+}
+.home-img{
+    border-radius: 20px;
+    height: 125%;
+}
+.home-video {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* border-radius: 15px; */
+    margin-top: -5px; 
+}
+
+.home-video .video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.home-video .video-overlay {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: white;
+    /* background: rgba(0, 0, 0, 0.4); semi-transparent */
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.home-video .video-overlay h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.home-video .video-overlay p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+.home-heading{
+    display: flex;
+    justify-content: center;
+}
+.home-heading h1{
+    font-size: 30px;
+    font-family: "Courgette", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+.home-step{
+    height: 100vh;
+    width: 100vw;
+    /* padding: 20px; */
+}
+.home-footer{
+    margin-top: 103rem;
+}

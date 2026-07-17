@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto space-y-6">
+    
+    <header class="flex justify-between items-end pb-4 border-b border-slate-800">
+        <div>
+            <h1 class="text-3xl font-bold text-white">Quantum Telemetry</h1>
+            <p class="text-slate-400 text-sm mt-1">Real-time spectral analysis and localized systems data.</p>
+        </div>
+        <div class="font-mono text-xs text-slate-500 text-right">
+            <span>SYS_TIME: <span id="clock" class="text-cyber-cyan"></span></span>
+        </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <div class="space-y-6">
+            
+            <div class="glass-panel rounded-2xl p-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-cyber-blue/10 blur-3xl rounded-full"></div>
+                <h3 class="text-xs font-mono text-slate-400 uppercase tracking-widest mb-4">Core Telemetry</h3>
+                
+                <div class="space-y-4 font-mono text-sm">
+                    <div class="flex justify-between items-center pb-2 border-b border-slate-800">
+                        <span class="text-slate-500">MODE</span>
+                        <span id="sys-status" class="text-white font-bold">--</span>
+                    </div>
+                    <div class="flex justify-between items-center pb-2 border-b border-slate-800">
+                        <span class="text-slate-500">POWER</span>
+                        <span class="text-cyber-green font-bold"><span id="sys-bat">--</span>%</span>
+                    </div>
+                    <div class="flex justify-between items-center pb-2 border-b border-slate-800">
+                        <span class="text-slate-500">LATITUDE</span>
+                        <span id="sys-lat" class="text-slate-300">--</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-500">LONGITUDE</span>
+                        <span id="sys-lon" class="text-slate-300">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 relative overflow-hidden ring-1 ring-cyber-cyan/30">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyber-cyan to-transparent"></div>
+                <h3 class="text-xs font-mono text-slate-400 uppercase tracking-widest mb-4 flex items-center justify-between">
+                    AI Inference <i class="fa-solid fa-brain text-cyber-cyan"></i>
+                </h3>
+                
+                <div class="text-center py-4">
+                    <p class="text-sm text-slate-500 mb-1">CURRENT CLASSIFICATION</p>
+                    <p id="ai-class" class="text-2xl font-bold tracking-wide transition-colors duration-300">--</p>
+                    
+                    <div class="mt-6">
+                        <div class="flex justify-between text-xs font-mono mb-1">
+                            <span class="text-slate-400">CONFIDENCE</span>
+                            <span id="ai-conf-text" class="text-cyber-cyan">--%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2">
+                            <div id="ai-conf-bar" class="bg-cyber-cyan h-2 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 glass-panel rounded-2xl p-6 flex flex-col">
+            <h3 class="text-xs font-mono text-slate-400 uppercase tracking-widest mb-6">18-Band Optical Signature</h3>
+            <div class="flex-grow relative h-64">
+                <canvas id="spectralChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Simple clock for the dashboard
+    setInterval(() => {
+        const now = new Date();
+        document.getElementById('clock').innerText = now.toISOString().split('T')[1].split('.')[0] + ' UTC';
+    }, 1000);
+</script>
+{% endblock %}

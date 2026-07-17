@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSpec Q-Guardian</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        space: { 900: '#070F2B', 800: '#1B1A55', 700: '#535C91' },
+                        cyber: { cyan: '#00F0FF', blue: '#0070F3', green: '#39FF14', alert: '#FF003C' }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { background-color: #05050f; background-image: radial-gradient(circle at 50% 0%, #1B1A55 0%, transparent 70%); }
+        .glass-panel { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .nav-link { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .nav-link.active { background: linear-gradient(90deg, rgba(0, 112, 243, 0.2) 0%, transparent 100%); border-left: 4px solid #00F0FF; color: #fff; }
+        .nav-link:hover:not(.active) { background: rgba(255,255,255,0.05); transform: translateX(5px); }
+    </style>
+</head>
+<body class="text-slate-300 font-sans h-screen flex overflow-hidden selection:bg-cyber-cyan selection:text-black">
+
+    <nav class="w-72 glass-panel flex flex-col h-full z-20 relative shadow-2xl shadow-black/50">
+        <div class="p-8 border-b border-slate-800/50">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyber-blue to-cyber-cyan flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.5)]">
+                    <i class="fa-solid fa-water text-white text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-white tracking-wide">AquaSpec</h2>
+                    <p class="text-xs text-cyber-cyan font-mono uppercase tracking-widest">Q-Guardian</p>
+                </div>
+            </div>
+        </div>
+
+        <ul class="flex-grow py-6 space-y-2">
+            <li>
+                <a href="/" class="nav-link flex items-center gap-4 px-8 py-3 text-sm font-medium text-slate-400 {% if active_page == 'home' %}active{% endif %}">
+                    <i class="fa-solid fa-satellite-dish w-5 text-center"></i> Mission Control
+                </a>
+            </li>
+            <li>
+                <a href="/dashboard" class="nav-link flex items-center gap-4 px-8 py-3 text-sm font-medium text-slate-400 {% if active_page == 'dashboard' %}active{% endif %}">
+                    <i class="fa-solid fa-chart-line w-5 text-center"></i> Quantum Telemetry
+                </a>
+            </li>
+            <li>
+                <a href="/map" class="nav-link flex items-center gap-4 px-8 py-3 text-sm font-medium text-slate-400 {% if active_page == 'map' %}active{% endif %}">
+                    <i class="fa-solid fa-map-location-dot w-5 text-center"></i> Geospatial Grid
+                </a>
+            </li>
+            <li>
+                <a href="/control" class="nav-link flex items-center gap-4 px-8 py-3 text-sm font-medium text-slate-400 {% if active_page == 'control' %}active{% endif %}">
+                    <i class="fa-solid fa-gamepad w-5 text-center"></i> Manual Override
+                </a>
+            </li>
+        </ul>
+
+        <div class="p-6 border-t border-slate-800/50">
+            <div class="flex items-center justify-center gap-2 bg-black/40 rounded-full py-2 px-4 border border-slate-800">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-green opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-cyber-green"></span>
+                </span>
+                <span class="text-xs font-mono text-cyber-green uppercase tracking-wider">Uplink Active</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow relative overflow-y-auto overflow-x-hidden p-8 z-10">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

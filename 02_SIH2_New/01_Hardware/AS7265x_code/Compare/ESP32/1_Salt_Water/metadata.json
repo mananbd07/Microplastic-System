@@ -1,0 +1,14 @@
+{
+    "object_name": "1_Salt_Water",
+    "category": "Liquid",
+    "description": "Salt Water in tap water",
+    "created": "2026-06-14T02:12:17.712761",
+    "positions": 6,
+    "samples_per_position": 10,
+    "device_info": {
+        "sensor": "AS7265X",
+        "controller": "ESP32",
+        "gain": "64X",
+        "integration": 54
+    }
+}

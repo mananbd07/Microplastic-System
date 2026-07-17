@@ -1,0 +1,14 @@
+{
+    "object_name": "6_Thermacol",
+    "category": "",
+    "description": "",
+    "created": "2026-06-14T02:52:31.563893",
+    "positions": 6,
+    "samples_per_position": 10,
+    "device_info": {
+        "sensor": "AS7265X",
+        "controller": "ESP32",
+        "gain": "64X",
+        "integration": 54
+    }
+}

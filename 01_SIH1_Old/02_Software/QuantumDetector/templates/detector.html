@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microplastic Detector</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #f8f9fa; color: #212529; }
+        .card { box-shadow: 0 4px 6px rgba(0,0,0,.05); border: none; }
+        .loader { animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .text-primary-emphasis { color: #0a58ca; }
+        .metric-card { background-color: #e9ecef; }
+        .clickable-image { cursor: pointer; }
+        .nav-link.active { font-weight: bold; }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo ">
+                <img src="{{ url_for('static', filename='img/logo.jpg') }}" class="bg-blue-300"  alt="Logo">
+            </div>
+            <div class="nav-menu">
+                <a href="/">Home</a>
+                <a href="{{ url_for('research_page') }}">Research</a>
+                <a href="./pageSection/gallery.php">Working</a>
+                <a href="">FeedBack</a>
+            </div>
+            <div class="nav-addmission">
+                <a href="{{ url_for('detector_page') }}" class="btn btn-primary">Detection</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container my-5">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h2 class="card-title h4 mb-3 border-bottom pb-2">Controls</h2>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">1. Input Method</label>
+                            <div class="d-grid gap-2">
+                                <button id="liveCaptureBtn" class="btn btn-info text-white">Live Capture from Sensor</button>
+                                <label for="imageUpload" class="btn btn-secondary mb-0">Upload Image Manually</label>
+                                <input type="file" id="imageUpload" accept="image/jpeg, image/png" class="d-none"/>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="sensorIpInput" class="form-label fw-medium">Sensor Rig IP Address</label>
+                            <input type="text" id="sensorIpInput" class="form-control" value="192.168.1.10">
+                        </div>
+                        <div class="mb-3">
+                            <label for="volumeInput" class="form-label fw-medium">2. Sample Volume (mL)</label>
+                            <input type="number" id="volumeInput" value="1.0" min="0.1" step="0.1" class="form-control">
+                        </div>
+                        <h3 class="h5 fw-medium mt-3 mb-3">3. AI & Scanner Settings</h3>
+                        <div class="mb-3">
+                            <label for="brightnessSlider" class="form-label">Scanner Sensitivity: <span id="brightnessValue" class="fw-bold text-primary">120</span></label>
+                            <input id="brightnessSlider" type="range" min="0" max="255" value="120" class="form-range">
+                        </div>
+                         <div class="mb-3">
+                            <label for="erosionSlider" class="form-label">Noise Reduction (Erosion): <span id="erosionValue" class="fw-bold text-primary">1</span></label>
+                            <input id="erosionSlider" type="range" min="0" max="5" value="1" class="form-range">
+                        </div>
+                        <div class="mb-3">
+                            <label for="dilationSlider" class="form-label">Particle Definition (Dilation): <span id="dilationValue" class="fw-bold text-primary">1</span></label>
+                            <input id="dilationSlider" type="range" min="0" max="5" value="1" class="form-range">
+                        </div>
+                        <div>
+                            <label for="confidenceSlider" class="form-label">Quantum Confidence: <span id="confidenceValue" class="fw-bold text-primary">90%</span></label>
+                            <input id="confidenceSlider" type="range" min="0" max="100" value="90" class="form-range">
+                        </div>
+                        <div class="form-check form-switch mt-3">
+                            <input class="form-check-input" type="checkbox" role="switch" id="debugToggle">
+                            <label class="form-check-label" for="debugToggle">Show Scanner View (Debug)</label>
+                        </div>
+                        <div class="mt-auto pt-4 d-grid">
+                            <button id="analyzeButton" class="btn btn-primary btn-lg fw-bold">Analyze Current Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="card-title h4 mb-3 border-bottom pb-2">Analysis Results</h2>
+                        <div id="placeholder" class="text-center py-5"><p id="statusText" class="text-muted">Choose an input method to begin.</p><div id="loader" class="spinner-border text-primary loader d-none mt-4" style="width: 3rem; height: 3rem;" role="status"></div></div>
+                        <div id="resultsArea" class="d-none">
+                            <div class="row g-3 text-center mb-4"><div class="col"><div class="p-3 rounded metric-card"><p class="small text-muted mb-0">Plastics Found</p><p id="plasticCount" class="h3 fw-bold text-primary mb-0">-</p></div></div><div class="col"><div class="p-3 rounded metric-card"><p class="small text-muted mb-0">Concentration (p/mL)</p><p id="concentration" class="h3 fw-bold text-primary mb-0">-</p></div></div><div class="col"><div class="p-3 rounded metric-card"><p class="small text-muted mb-0">Avg. Size (µm)</p><p id="avgSize" class="h3 fw-bold text-primary mb-0">-</p></div></div></div>
+                            <div class="row g-3"><div class="col-md-6"><h3 class="h6 fw-semibold mb-2">Original Image</h3><img id="originalImage" src="#" alt="Original" class="img-fluid rounded border clickable-image" data-bs-toggle="modal" data-bs-target="#imageModal"></div><div class="col-md-6"><h3 class="h6 fw-semibold mb-2">Quantum-Verified Detections</h3><img id="processedImage" src="#" alt="Processed" class="img-fluid rounded border clickable-image" data-bs-toggle="modal" data-bs-target="#imageModal"></div></div>
+                            <div id="debugArea" class="row g-3 mt-1 d-none"><div class="col-md-12"><h3 class="h6 fw-semibold mb-2 text-muted">Debug: Scanner's Final View</h3><img id="scannerViewImage" src="#" alt="Scanner View" class="img-fluid rounded border"></div></div>
+                            <div class="row g-3 mt-3"><div class="col-md-6"><h3 class="h6 fw-semibold mb-2">Size Distribution</h3><canvas id="sizeChart"></canvas></div><div class="col-md-6"><h3 class="h6 fw-semibold mb-2">Particle Data</h3><div style="max-height: 250px; overflow-y: auto;"><table class="table table-sm table-striped"><thead><tr><th>ID</th><th>Size (µm)</th><th>Confidence</th></tr></thead><tbody id="resultsTable"></tbody></table></div><button id="downloadCsv" class="btn btn-secondary btn-sm mt-2">Download Results (CSV)</button></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="imageModal" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Image Preview</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body text-center"><img src="" id="modalImage" class="img-fluid"></div></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- JS with all features for 2-Laptop Architecture ---
+        const imageUpload = document.getElementById('imageUpload');
+        const liveCaptureBtn = document.getElementById('liveCaptureBtn');
+        const sensorIpInput = document.getElementById('sensorIpInput');
+        const analyzeButton = document.getElementById('analyzeButton');
+        const brightnessSlider = document.getElementById('brightnessSlider');
+        const confidenceSlider = document.getElementById('confidenceSlider');
+        const volumeInput = document.getElementById('volumeInput');
+        const erosionSlider = document.getElementById('erosionSlider');
+        const dilationSlider = document.getElementById('dilationSlider');
+        const debugToggle = document.getElementById('debugToggle');
+
+        const originalImage = document.getElementById('originalImage');
+        const processedImage = document.getElementById('processedImage');
+        const scannerViewImage = document.getElementById('scannerViewImage');
+        const modalImage = document.getElementById('modalImage');
+        
+        const brightnessValue = document.getElementById('brightnessValue');
+        const confidenceValue = document.getElementById('confidenceValue');
+        const erosionValue = document.getElementById('erosionValue');
+        const dilationValue = document.getElementById('dilationValue');
+
+        const resultsArea = document.getElementById('resultsArea');
+        const placeholder = document.getElementById('placeholder');
+        const statusText = document.getElementById('statusText');
+        const loader = document.getElementById('loader');
+        const debugArea = document.getElementById('debugArea');
+        
+        const plasticCountEl = document.getElementById('plasticCount');
+        const concentrationEl = document.getElementById('concentration');
+        const avgSizeEl = document.getElementById('avgSize');
+        const sizeChartCanvas = document.getElementById('sizeChart');
+        const resultsTableBody = document.getElementById('resultsTable');
+        const downloadCsvButton = document.getElementById('downloadCsv');
+        
+        let sizeChart = null;
+        let particleData = [];
+        let currentFile = null;
+
+        // --- Event Listeners ---
+        brightnessSlider.addEventListener('input', () => { brightnessValue.textContent = brightnessSlider.value; });
+        confidenceSlider.addEventListener('input', () => { confidenceValue.textContent = confidenceSlider.value + '%'; });
+        erosionSlider.addEventListener('input', () => { erosionValue.textContent = erosionSlider.value; });
+        dilationSlider.addEventListener('input', () => { dilationValue.textContent = dilationSlider.value; });
+        originalImage.addEventListener('click', () => { modalImage.src = originalImage.src; });
+        processedImage.addEventListener('click', () => { modalImage.src = processedImage.src; });
+        
+        imageUpload.addEventListener('change', (event) => {
+            if (event.target.files.length > 0) {
+                currentFile = event.target.files[0];
+                originalImage.src = URL.createObjectURL(currentFile);
+                placeholder.classList.add('d-none');
+                resultsArea.classList.add('d-none');
+                statusText.textContent = `File '${currentFile.name}' is ready. Click Analyze.`;
+            }
+        });
+
+        liveCaptureBtn.addEventListener('click', async () => {
+            const sensorIp = sensorIpInput.value;
+            if (!sensorIp) { alert('Please enter the Sensor Rig IP Address.'); return; }
+            
+            placeholder.classList.remove('d-none');
+            resultsArea.classList.add('d-none');
+            loader.classList.remove('d-none');
+            statusText.textContent = "Sending command to Sensor Rig...";
+            
+            try {
+                // This calls the /trigger_scan endpoint in our MAIN Flask app
+                const response = await fetch('/trigger_scan', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sensor_ip: sensorIp })
+                });
+
+                if (!response.ok) { throw new Error(`Sensor Rig communication failed: ${response.statusText}`); }
+                const data = await response.json();
+                if(data.error) { throw new Error(data.error); }
+
+                const imageBlob = await (await fetch(data.image_data)).blob();
+                currentFile = new File([imageBlob], "live_capture.jpg", { type: "image/jpeg" });
+                
+                statusText.textContent = "Live image acquired! Click 'Analyze Current Image' to process.";
+                originalImage.src = URL.createObjectURL(currentFile);
+                placeholder.classList.add('d-none');
+                resultsArea.classList.remove('d-none');
+                processedImage.src = "#";
+
+            } catch (error) {
+                statusText.textContent = `Error during live capture: ${error.message}`;
+            } finally {
+                loader.classList.add('d-none');
+            }
+        });
+
+        analyzeButton.addEventListener('click', async () => {
+            if (!currentFile) { alert('Please upload or capture an image first.'); return; }
+
+            placeholder.classList.remove('d-none');
+            resultsArea.classList.add('d-none');
+            loader.classList.remove('d-none');
+            statusText.textContent = "Sending to AI Server... The Quantum Brain is thinking.";
+            analyzeButton.disabled = true;
+
+            const formData = new FormData();
+            formData.append('image', currentFile);
+            formData.append('brightness', brightnessSlider.value);
+            formData.append('confidence', confidenceSlider.value / 100.0);
+            formData.append('volume', volumeInput.value);
+            formData.append('erosion', erosionSlider.value);
+            formData.append('dilation', dilationSlider.value);
+
+            try {
+                const response = await fetch('/analyze', { method: 'POST', body: formData });
+                if (!response.ok) { throw new Error(`Server Error: ${response.statusText}`); }
+                const data = await response.json();
+
+                originalImage.src = URL.createObjectURL(currentFile);
+                processedImage.src = data.processedImage;
+                scannerViewImage.src = data.scannerViewImage;
+                plasticCountEl.textContent = data.particles.length;
+                concentrationEl.textContent = data.concentration;
+                avgSizeEl.textContent = data.avgSize;
+                
+                particleData = data.particles;
+                updateDataTable(particleData);
+                createOrUpdateSizeChart(particleData.map(p => p.size_um));
+
+                if (debugToggle.checked) { debugArea.classList.remove('d-none'); } 
+                else { debugArea.classList.add('d-none'); }
+
+                resultsArea.classList.remove('d-none');
+                placeholder.classList.add('d-none');
+
+            } catch (error) {
+                statusText.textContent = `An error occurred: ${error.message}.`;
+            } finally {
+                loader.classList.add('d-none');
+                analyzeButton.disabled = false;
+            }
+        });
+        
+        downloadCsvButton.addEventListener('click',()=>{let e="data:text/csv;charset=utf-8,Particle ID,Size (um),Confidence\n";particleData.forEach(t=>{e+=`${t.id},${t.size_um},${t.confidence}\n`});const t=encodeURI(e),a=document.createElement("a");a.setAttribute("href",t),a.setAttribute("download","microplastic_analysis_results.csv"),document.body.appendChild(a),a.click(),document.body.removeChild(a)});function updateDataTable(e){resultsTableBody.innerHTML="",0===e.length?resultsTableBody.innerHTML='<tr><td colspan="3" class="text-center text-muted">No particles found</td></tr>':e.forEach(e=>{const t=`<tr><td>${e.id}</td><td>${e.size_um}</td><td>${(100*e.confidence).toFixed(2)}%</td></tr>`;resultsTableBody.innerHTML+=t})}function createOrUpdateSizeChart(e){const t=[0,50,100,200,500,1e3],a=["<50µm","50-100µm","100-200µm","200-500µm",">500µm"],o=new Array(a.length).fill(0);e.forEach(e=>{e<50?o[0]++:e<100?o[1]++:e<200?o[2]++:e<500?o[3]++:o[4]++});const n={labels:a,datasets:[{label:"Particle Count by Size",data:o,backgroundColor:"rgba(13, 110, 253, 0.5)",borderColor:"rgba(13, 110, 253, 1)",borderWidth:1}]};sizeChart?(sizeChart.data=n,sizeChart.update()):sizeChart=new Chart(sizeChartCanvas,{type:"bar",data:n,options:{scales:{y:{beginAtZero:!0,title:{display:!0,text:"Number of Particles"}},x:{title:{display:!0,text:"Particle Size Range"}}},plugins:{legend:{display:!1}}}})}
+    </script>
+</body>
+</html>

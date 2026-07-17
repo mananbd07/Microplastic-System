@@ -1,0 +1,13 @@
+# --- Laptop / WSL AI & Server Dependencies ---
+flask==3.0.0
+requests==2.31.0
+tensorflow
+pennylane
+pennylane-sf
+keras==2.15.0
+opencv-python-headless==4.8.1.78
+numpy<1.24
+
+# --- Raspberry Pi Capture Dependencies ---
+opencv-python==4.6.0.66
+# requests is already listed above
