@@ -1,9 +1,13 @@
+import os
+from dotenv import load_dotenv
 import time
+
+load_dotenv()
 import requests
 import csv
 import os
 
-PI_IP = '192.168.1.50'
+PI_IP = os.environ.get('RPI_HOST', '192.168.1.50')
 API_URL = f"http://{PI_IP}:5001/api/spectrometer"
 DATASET_DIR = "Real_Dataset"
 

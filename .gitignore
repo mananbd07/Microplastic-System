@@ -24,3 +24,12 @@ Thumbs.db
 02_SIH2_New/02_Software/LaptopClient/Real_Dataset/
 
 02_SIH2_New/02_Software/LaptopClient/synthetic_spectro_data.csv
+01_SIH1_Old/02_Software/QuantumDetector/training_data/
+01_SIH1_Old/02_Software/QuantumDetector/training_data_enhanced/
+actual_secrets.json
+secrets.txt
+tree_output.txt
+repo_structure.json
+file_list.txt
+interesting_files.json
+tree_utf8.txt

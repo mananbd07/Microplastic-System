@@ -1,4 +1,8 @@
+import os
+from dotenv import load_dotenv
 from flask import Flask, Response, render_template, jsonify
+
+load_dotenv()
 from flask_cors import CORS
 
 # Import our custom modules
@@ -13,7 +17,8 @@ CORS(app)
 
 # Initialize Hardware Modules
 print(">>> Initializing Hardware Modules <<<")
-drivetrain = Drivetrain(port='/dev/ttyACM0', baudrate=115200)
+serial_port = os.environ.get('RPI_SERIAL_PORT', '/dev/ttyACM0')
+drivetrain = Drivetrain(port=serial_port, baudrate=115200)
 camera = Camera(size=(640, 480))
 imu = IMU(address=0x68)
 spectrometer = Spectrometer()

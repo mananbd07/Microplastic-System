@@ -1,0 +1,10 @@
+# Canonical Application Dependencies (02_SIH2_New)
+flask==3.0.0
+flask-socketio
+requests
+torch
+joblib
+numpy
+pandas
+scikit-learn
+python-dotenv

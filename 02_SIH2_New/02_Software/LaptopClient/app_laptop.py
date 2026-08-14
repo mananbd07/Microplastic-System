@@ -1,4 +1,8 @@
+import os
+from dotenv import load_dotenv
 import requests
+
+load_dotenv()
 from flask import Flask, render_template
 from flask_socketio import SocketIO
 import threading
@@ -8,12 +12,14 @@ import numpy as np
 from model import SpectroNet
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'aquaspec_secret!'
+# WARNING: The default SECRET_KEY is for development only!
+# Production deployments MUST set SECRET_KEY in the environment.
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev_key')
 socketio = SocketIO(app, cors_allowed_origins="*")
 
 # --- CONFIGURATION ---
 # IMPORTANT: Change this to your Raspberry Pi's actual IP address!
-PI_IP = '192.168.1.50'  
+PI_IP = os.environ.get('RPI_HOST', '192.168.1.50')
 PI_URL = f"http://{PI_IP}:5001"
 
 thread = None
@@ -40,8 +46,8 @@ def background_telemetry_thread():
         
         try:
             # Request live data from Pi APIs
-            imu_response = requests.get(f"192.168.1.50/api/imu", timeout=1)
-            spec_response = requests.get(f"192.168.1.50/api/spectrometer", timeout=1)
+            imu_response = requests.get(f"{PI_URL}/api/imu", timeout=1)
+            spec_response = requests.get(f"{PI_URL}/api/spectrometer", timeout=1)
             
             imu_data = imu_response.json() if imu_response.status_code == 200 else {"error": "IMU data offline"}
             spec_data = spec_response.json() if spec_response.status_code == 200 else {"error": "Spectrometer data offline"}

@@ -1,8 +1,12 @@
+import os
+from dotenv import load_dotenv
 import serial
+
+load_dotenv()
 import time
 
 class Drivetrain:
-    def __init__(self, port='/dev/ttyACM0', baudrate=115200):
+    def __init__(self, port=os.environ.get('RPI_SERIAL_PORT', '/dev/ttyACM0'), baudrate=115200):
         self.esp32 = None
         try:
             self.esp32 = serial.Serial(port, baudrate, timeout=1)
